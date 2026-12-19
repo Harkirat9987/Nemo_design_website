@@ -594,11 +594,11 @@ function Hero() {
     "section",
     { id: "top", className: "hero section-shell" },
     h("div", { className: "hero-copy" },
-      h("h1", { className: "hero-title", "aria-label": "Thoughtful brands intentional experiences" },
-        h("span", null, "THOUGHTFUL"),
-        h("span", null, "BRANDS"),
-        h("span", null, "INTENTIONAL"),
-        h("span", null, "EXPERIENCES")
+      h("h1", { className: "hero-title hero-title-new", "aria-label": "Distinctive branding for ambitious lifestyle brands" },
+        h("span", null, "Distinctive branding for ambitious lifestyle brands.")
+      ),
+      h("p", { className: "hero-subtitle" },
+        "We help businesses find their voice, define their identity and build brands that stand apart."
       )
     ),
     h(HeroCards)
@@ -682,6 +682,18 @@ function ApproachClarityStrip() {
   );
 }
 
+function ClientLogoRail() {
+  return h(
+    "div",
+    { className: "media-rail home-client-rail", "aria-label": "client logo display rail" },
+    clientLogoSet.concat(clientLogoSet).map(([src, alt], index) =>
+      h("div", { className: "client-logo-card", key: `${src}-${index}` },
+        h("img", { src: assetSrc(src), alt, loading: "lazy" })
+      )
+    )
+  );
+}
+
 function Intro() {
   return h(
     "section",
@@ -701,13 +713,6 @@ function Intro() {
           "They’re built through clarity, consistency, and intentional ",
           "experiences that shape how people feel, remember, ",
           "and trust a business."
-        )
-      )
-    ),
-    h("div", { className: "media-rail", "aria-label": "client logo display rail" },
-      clientLogoSet.concat(clientLogoSet).map(([src, alt], index) =>
-        h("div", { className: "client-logo-card", key: `${src}-${index}` },
-          h("img", { src: assetSrc(src), alt, loading: "lazy" })
         )
       )
     )
@@ -1231,8 +1236,9 @@ function Home() {
     { className: "home-content" },
     h(Header),
     h(Hero),
-    h(HeroMarquee),
+    h(ClientLogoRail),
     h(Intro),
+    h(HeroMarquee),
     h(Projects),
     h(AboutMe),
     h(Services),
